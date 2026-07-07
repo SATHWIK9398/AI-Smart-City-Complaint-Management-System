@@ -1,76 +1,42 @@
 import streamlit as st
+from pages.complaint import complaint_page
+from database.db import create_table
 
-# Page Configuration
+create_table()
+
 st.set_page_config(
     page_title="AI Smart City",
     page_icon="🏙️",
     layout="wide"
 )
 
-# Header
 st.title("🏙️ AI Smart City Complaint Management System")
 
-st.write(
-    "Welcome! This application helps citizens report city problems using AI."
+menu = st.sidebar.radio(
+    "Navigation",
+    [
+        "🏠 Home",
+        "📝 Submit Complaint"
+    ]
 )
 
-st.divider()
+if menu == "🏠 Home":
 
-# Two Columns
-col1, col2 = st.columns(2)
+    st.header("Welcome 👋")
 
-with col1:
-    st.subheader("👨 Citizen Portal")
+    st.write("""
+Report city problems quickly and easily.
 
-    st.write("Citizens can report issues such as:")
+Examples:
 
-    st.markdown("""
-    - 🛣️ Road Damage
-    - 💡 Street Light Problem
-    - 🗑️ Garbage Issue
-    - 💧 Water Leakage
-    - 🌧️ Water Logging
-    """)
-
-    if st.button("Report Complaint"):
-        st.success("Complaint page will be added in Part 2.")
-
-with col2:
-    st.subheader("🛠️ Admin Portal")
-
-    st.write("Municipal officers can:")
-
-    st.markdown("""
-    - View Complaints
-    - Assign Departments
-    - Track Progress
-    - Resolve Issues
-    """)
-
-    if st.button("Open Dashboard"):
-        st.success("Admin Dashboard will be added in Part 2.")
-
-st.divider()
-
-st.subheader("📌 About Project")
-
-st.info("""
-AI Smart City Complaint Management System allows citizens to report city problems.
-In future parts, we will add:
-
-✅ AI Complaint Classification
-
-✅ Image Upload
-
-✅ Voice Complaint
-
-✅ Maps
-
-✅ Complaint Tracking
-
-✅ Admin Dashboard
-
-✅ Gemini AI Integration
+- Road Damage
+- Street Light
+- Garbage
+- Water Leakage
+- Drainage Problem
+- Overgrown Trees
 """)
 
-st.success("🎉 Part 1 Completed Successfully!")
+elif menu == "📝 Submit Complaint":
+
+    complaint_page()
